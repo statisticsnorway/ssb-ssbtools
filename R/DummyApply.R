@@ -13,7 +13,7 @@
 #' @return Vector of output values or a matrix when multiple outputs from `FUN`  (see examples). 
 #'         List output is also possible (ensured when `simplify = FALSE`).  
 #' @importFrom methods as
-#' @importFrom Matrix uniqTsparse drop0
+#' 
 #' @export
 #' 
 #' @examples
@@ -44,7 +44,7 @@
 #' 
 DummyApply <- function(x, y, FUN = sum, simplify = TRUE) {
   FUNind <- function(ind) FUN(y[ind])
-  x <- uniqTsparse(As_TsparseMatrix(x)) # x <- uniqTsparse(as(drop0(x), "dgTMatrix"))
+  x <- As_TsparseMatrix(x)
   seq_len_ncol_x <- seq_len(ncol(x))
   colf <- list(factor(x@j + 1L, levels = seq_len_ncol_x))
   # Fix for aggregate in old R versions (< 3.5.0)
