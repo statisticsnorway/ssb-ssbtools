@@ -1,4 +1,4 @@
-## SSBtools x.x.x
+## SSBtools 1.9.1
 * `As_TsparseMatrix()` gains a new parameter, `do_asUniqueT`
   (default `TRUE`), ensuring by default that the triplet
   representation contains no duplicate entries.
