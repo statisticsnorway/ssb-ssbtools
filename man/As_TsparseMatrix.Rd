@@ -4,12 +4,15 @@
 \alias{As_TsparseMatrix}
 \title{Transform to TsparseMatrix/dgTMatrix}
 \usage{
-As_TsparseMatrix(from, do_drop0 = TRUE)
+As_TsparseMatrix(from, do_drop0 = TRUE, do_asUniqueT = TRUE)
 }
 \arguments{
 \item{from}{A matrix}
 
 \item{do_drop0}{whether to run \code{drop0}}
+
+\item{do_asUniqueT}{whether to run \code{asUniqueT} to ensure that
+there are no duplicate entries in the triplet representation}
 }
 \value{
 A matrix. Virtual class is \code{TsparseMatrix}. Class \code{dgTMatrix} expected.
@@ -20,6 +23,11 @@ To implement adaption needed after Matrix ver. 1.4-2 since
 }
 \details{
 This function is made to replace \code{as(from, "dgTMatrix")} and \code{as(drop0(from), "dgTMatrix")} in \code{SSBtools} and related packages.
+
+With the later introduction of \code{do_asUniqueT = TRUE} as the default,
+the function also replaces \code{uniqTsparse(As_TsparseMatrix(x))},
+using \code{asUniqueT()} instead of \code{uniqTsparse()}, which will be
+deprecated in Matrix version 1.7-7.
 }
 \note{
 \code{Matrix:::.as.via.virtual} in development version of package \code{Matrix} (date 2022-08-13) used to generate code.
