@@ -41,7 +41,7 @@ as(from, &quot;dgTMatrix&quot;) no longer allowed."><meta property="og:image" co
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">As_TsparseMatrix</span><span class="op">(</span><span class="va">from</span>, do_drop0 <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">As_TsparseMatrix</span><span class="op">(</span><span class="va">from</span>, do_drop0 <span class="op">=</span> <span class="cn">TRUE</span>, do_asUniqueT <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -55,6 +55,11 @@ as(from, &quot;dgTMatrix&quot;) no longer allowed."><meta property="og:image" co
 <dt id="arg-do-drop-">do_drop0<a class="anchor" aria-label="anchor" href="#arg-do-drop-"></a></dt>
 <dd><p>whether to run <code>drop0</code></p></dd>
 
+
+<dt id="arg-do-asuniquet">do_asUniqueT<a class="anchor" aria-label="anchor" href="#arg-do-asuniquet"></a></dt>
+<dd><p>whether to run <code>asUniqueT</code> to ensure that
+there are no duplicate entries in the triplet representation</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -63,6 +68,10 @@ as(from, &quot;dgTMatrix&quot;) no longer allowed."><meta property="og:image" co
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function is made to replace <code>as(from, "dgTMatrix")</code> and <code>as(drop0(from), "dgTMatrix")</code> in <code>SSBtools</code> and related packages.</p>
+<p>With the later introduction of <code>do_asUniqueT = TRUE</code> as the default,
+the function also replaces <code>uniqTsparse(As_TsparseMatrix(x))</code>,
+using <code>asUniqueT()</code> instead of <code>uniqTsparse()</code>, which will be
+deprecated in Matrix version 1.7-7.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>

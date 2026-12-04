@@ -2,6 +2,8 @@
 
 ## SSBtools 1.9.0
 
+CRAN release: 2026-11-24
+
 - Improvement to
   [`FormulaSelection()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/FormulaSelection.md)
   and its identical wrapper
