@@ -39,18 +39,18 @@ formula_x <- ~a * b + c
 formula_y <- ~a + b
 formula_setdiff(formula_x, formula_y)
 #> ~c + a:b - 1
-#> <environment: 0x5f7236b32770>
+#> <environment: 0x5e8f0ff088d0>
 
 # The intercept is handled separately
 formula_setdiff(~a + b, ~a - 1)
 #> ~b
-#> <environment: 0x5f7236b32770>
+#> <environment: 0x5e8f0ff088d0>
 formula_setdiff(~a + b - 1, ~a)
 #> ~b - 1
-#> <environment: 0x5f7236b32770>
+#> <environment: 0x5e8f0ff088d0>
 
 # Identical formulas
 formula_setdiff(~a + b, ~a + b)
 #> ~-1
-#> <environment: 0x5f7236b32770>
+#> <environment: 0x5e8f0ff088d0>
 ```

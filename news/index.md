@@ -1,5 +1,17 @@
 # Changelog
 
+## SSBtools 1.9.1
+
+- [`As_TsparseMatrix()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/As_TsparseMatrix.md)
+  gains a new parameter, `do_asUniqueT` (default `TRUE`), ensuring by
+  default that the triplet representation contains no duplicate entries.
+  - This replaces the use of `uniqTsparse()`, which will be deprecated
+    in Matrix version 1.7-7, with `asUniqueT()` from the Matrix package.
+  - Matrix version 1.6-2 or later is now required.
+  - Thanks to Mikael Jagan for reporting the upcoming deprecation of
+    `uniqTsparse()`
+    ([\#152](https://github.com/statisticsnorway/ssb-ssbtools/issues/152)).
+
 ## SSBtools 1.9.0
 
 CRAN release: 2026-11-24
